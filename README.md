@@ -40,10 +40,3 @@ uv run --locked python -m pytest
 - **FAQ search** matches words, not meaning. It returns nothing when an entry covers half
   or less of the question, unless a word points to only one entry.
 - **Two students matching one name** are both returned, so the assistant can ask.
-
-## Limits
-
-- Changes live in memory. A restart brings back the original data but keeps the log, so
-  call `POST /reset` after restarting.
-- One lock handles one call at a time. Run a single server process.
-- `POST /reset` has no login. It is for local testing only.
