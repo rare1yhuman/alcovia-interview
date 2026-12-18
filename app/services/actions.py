@@ -1,10 +1,12 @@
+import re
+from pydantic import TypeAdapter
 from datetime import datetime, timedelta
 from typing import Any
 from uuid import uuid4
 
 from app.errors import ToolError
 from app.permissions import Caller, require_access
-from app.repository import Record, Repository, parse_session_datetime, to_ist
+from app.repository import Record, Repository, to_ist
 from app.schemas import (
     EscalateToCoachArgs,
     FeedbackOut,
@@ -16,6 +18,10 @@ from app.schemas import (
     TaskResult,
 )
 from app.services.sessions import is_upcoming, public_session, start_of
+
+DATETIME_ADAPTER = TypeAdapter(datetime)
+
+
 
 # F017, the newest rescheduling policy.
 MIN_NOTICE = timedelta(hours=12)
@@ -46,7 +52,11 @@ def record_action(
 
 def parse_new_start(value: str) -> datetime:
     try:
-        new_start = parse_session_datetime(value)
+        if not re.match(r"^\d{4}-\d{2}-\d{2}", value):
+            raise ValueError("Expected an ISO date")
+
+        new_start = DATETIME_ADAPTER.validate_python(value)
+        
         if new_start.tzinfo is not None:
             return to_ist(new_start)
     except (ValueError, OverflowError):

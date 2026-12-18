@@ -64,6 +64,8 @@ def test_utc_time_is_saved_as_india_time(call):
         ),  # student busy
         ("P001", "S001", "2026-12-26T16:15:00+05:30", "invalid_request"),  # mentor busy
         ("P014", "S005", "next Thursday", "invalid_request"),
+        ("P014", "S005", "2026-12-28T17:30:00+05:90", "invalid_request"),
+("P014", "S005", "2026-12-28X17:30:00+05:30", "invalid_request"),
         ("P014", "S005", "2026-12-28T17:30:00", "needs_clarification"),  # no time zone
         ("P014", "S005", "2026-12-28", "needs_clarification"),  # no time
     ],
